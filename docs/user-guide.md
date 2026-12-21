@@ -1,0 +1,114 @@
+# tDesKit user guide
+
+tDesKit is a desktop toolkit from tinsoftware: **control another computer on your local network** and **record the screen**
+with pixel-exact regions. One window, 2 modes that work today: **tRemote** remote desktop, **tRecord** screen recorder. Other parts
+(screenshot, audio recorder, file transfer, remote terminal…) only appear once they are finished.
+
+> Preview 0.1. Bugs or feature requests: tinsoftware89@gmail.com
+
+## 1. Installation
+
+- **Windows 10 / 11 (64-bit):** download `tDesKit-win64.zip` from
+  [Releases](https://github.com/tinsoftware/tDesKit-releases/releases/latest), extract, run `tDesKit.exe`. No installer.
+  SmartScreen may warn because the file is not signed yet: *More info* → *Run anyway*.
+- **Linux (x86_64, X11 session):** download `tDesKit-linux-x86_64.tar.gz`, extract, install `libgtk2.0-0 ffmpeg libxtst6`
+  (`sudo apt install libgtk2.0-0 ffmpeg libxtst6`), run `./tDesKit`. **Wayland** sessions are not supported yet – log in with "Ubuntu on Xorg".
+- **macOS:** in development (a Mac being controlled needs the Screen Recording and Accessibility permissions).
+- **First use:** the app offers to download **ffmpeg** (about 130 MB, once) – the open-source tool that captures, encodes and decodes video.
+- **Portable on USB:** create an empty `portable.txt` next to `tDesKit.exe` → data is stored in the `data\` folder next to it.
+
+## 2. Home screen
+
+Click a card to open a mode; **Home** (or Esc) goes back, each mode keeps its work.
+Inside a mode the **header** has buttons to jump to the other mode – or **Ctrl+1** (tRemote), **Ctrl+2** (tRecord).
+
+**Header** (right): **Language** (VI / EN) · **Text size** (90 – 175 %) · **Guide** (F1) · **About** · **Settings** (Ctrl+,).
+
+## 3. tRemote – Remote desktop
+
+Both computers must be **on the same local network** (same router, or the same VPN). The connection is direct between the two
+machines – no server, no account, no Internet needed. Everything (screen, mouse, keys, clipboard, password) is **end-to-end encrypted**
+(X25519 + ChaCha20-Poly1305).
+
+### On the computer to be controlled (e.g. a Windows / Linux build machine)
+
+1. Open tDesKit › **tRemote**, tick **Accept connections**. The first time, Windows may ask about the firewall – allow it on **Private** networks.
+2. Give the other person the **Computer ID** (9 digits, e.g. `432 374 671`) – or the **Address** (e.g. `192.168.1.20`) – and the
+   **One-time password** (8 characters, **Change** makes a new one).
+   - The **Computer ID** is derived from this computer's own encryption key, generated randomly on first run – it is **not** based on the
+     MAC address, serial number or computer name and cannot be traced back to the machine. Next to it is the full **verification code**
+     (`ABCD-EFGH-JKLM-NPQR`) for a careful check when needed.
+   - **Name · alias** (pencil button): a display name (e.g. "Build Mac mini") and an **alias** to type when connecting (e.g. `mac-mini-it` –
+     a-z, digits, hyphens, 3–32 characters). An alias is only a convenience and others could pick the same one – the app still verifies the key.
+   - Copying the data folder (`data\` of the portable version) to another computer gives both the same ID – the app notices and offers to **create a new ID**.
+3. When someone asks to connect, a dialog shows the **computer name and address** – click **Accept** (choose whether to allow mouse /
+   keyboard control and clipboard) or **Decline**. No answer within 55 seconds = declined.
+4. While someone is connected, a **bar always on top of the screen** shows who is connected, with a **Disconnect** button. The list
+   *Connected to this computer* lets you **Disconnect** a session or **Toggle control** at any time.
+
+- **Unattended access** (always-on machine, nobody to click Accept): click **Set fixed password…** (at least 10 characters), then tick
+  **Unattended access**. Anyone with the fixed password gets straight in – enable it only on your own machine and keep the password secret.
+  The fixed password is stored only as a PBKDF2 hash, encrypted on this machine, and cannot be shown again.
+- After 5 wrong passwords that address is locked for 1 minute (longer on repeat).
+
+### On the controlling computer
+
+1. Open tDesKit › **tRemote**, in **IP address, 9-digit ID or alias** type the other computer's **Computer ID** (recommended – the app checks
+   that the computer answering really owns that ID, no verification question), or its alias, or its IP address (for a port other than 47590
+   write `address:port`). Or click **Find computers on the network** and pick one (name, ID, alias, address). IDs and aliases are looked up
+   on the local network.
+2. Type the **Password**, choose the **Picture quality** (Fast for weak Wi-Fi · Balanced · Sharp text for wired LAN – easier to read code),
+   tick **View only** if you only need to watch. Click **Connect**.
+3. Connecting by IP or alias to a computer for the first time: the app shows its **Computer ID** and **verification code** – compare them with
+   the other screen and click **Yes** if they match. It will not ask again; if the other computer's key changes (possible impersonation) it asks again.
+4. Session window: the top bar shows status, latency (ms), speed (Mbps), frames per second. Choose the other computer's **screen**
+   (multi-monitor), **Quality**, **1:1 / Fit window**, **Full screen** (Ctrl+Alt+Enter to leave), **Send clipboard**, **Disconnect**.
+   If the connection drops → **Reconnect**.
+
+- **Typing Vietnamese / accented text:** use the input method (Unikey, EVKey…) **on the controlling computer** – composed text is sent as is.
+  Shortcuts (Ctrl+C, F5…) are sent as keys.
+- You can control several computers at once – one window each.
+- Windows does not allow simulating **Ctrl+Alt+Del** or the admin prompt (UAC) – a Windows security limit.
+
+## 4. tRecord – Screen recorder (preview)
+
+1. **Source:** a monitor, or **Region (X, Y, width, height)** then type **X, Y, Width, Height** (physical pixels; monitors left of / above the main one have
+   negative coordinates), or click **Select on screen**: drag to draw, drag inside to move, drag the 8 handles to resize,
+   arrow keys move 1 px (Shift 10 px, Ctrl resizes), **Enter** done, **Esc** cancel.
+2. **Output frame:** *Keep the region size*, or presets 16:9 (1280×720, 1920×1080, 2560×1440, 3840×2160), 9:16 (1080×1920 – Shorts,
+   TikTok, Reels), 1:1, 4:5, 4:3, 21:9. When the region's ratio differs: **Fit** (black bars), **Fill** (crop edges) or **Stretch**
+   (distorted). Tick **Lock the selection ratio…** so drawing a region always matches the output ratio.
+3. **Quality:** frames per second (15 – 60), Light / Balanced / Sharp, **MP4** or **MKV**, mouse cursor, default microphone.
+4. Click **Start recording** (F9). A floating **● REC** box appears outside the region with a **Stop** button. **Stop** (F9) saves.
+5. The **Recorded** list on the right – double-click to open; **Open folder** shows all.
+
+- MP4 files are fragmented: if the computer shuts down suddenly, what was recorded still opens.
+- Not in this preview yet: pause / resume, system audio, webcam, live annotation, global hotkeys.
+
+## 5. Command line
+
+`tDesKit-cli` (or `tDesKit` with arguments) runs without a window:
+
+```
+tDesKit-cli --host [--password <pw>] [--port 47590] [--name <name>] [--alias <alias>]
+tDesKit-cli --connect 432374671 --password <pw> --seconds 10        (9-digit ID – verified automatically)
+tDesKit-cli --connect 192.168.1.20 --password <pw> --fp ABCD-EFGH-JKLM-NPQR --seconds 10
+tDesKit-cli --discover
+tDesKit-cli --id          (print this computer's ID)   ·   tDesKit-cli --new-id   (create a new ID)
+tDesKit-cli --screens
+tDesKit-cli --record-screen video.mp4 --region 0,0,1920,1080 --canvas 1080x1920 --fit fill --seconds 30
+tDesKit-cli --selftest-crypto
+```
+
+`--host` is for unattended machines (build machines, servers): anyone with the password gets in – run it only when you mean to allow
+access; the password comes from `--password` or the `TDK_PASSWORD` environment variable (otherwise a one-time password is generated and printed).
+
+## 6. FAQ
+
+- **Cannot connect?** Both computers must be on the same network; the other one has *Accept connections* ticked; the firewall allows
+  tDesKit (TCP port 47590, discovery uses UDP 47591). Try `ping` to the other address.
+- **Do I need Internet / an account?** No. This version connects directly on the local network / VPN. Internet connections (P2P, relay
+  servers) are on the roadmap.
+- **Choppy picture?** Choose *Fast* quality, use a cable instead of Wi-Fi, or make the session window smaller.
+- **Privacy:** screen, input, clipboard and recordings never go through a server and are not sent to tinsoftware. Only control /
+  record computers you own or whose user agrees.
