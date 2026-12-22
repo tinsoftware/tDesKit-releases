@@ -24,7 +24,7 @@ ghi âm, truyền file, dòng lệnh từ xa…) chỉ hiện khi đã làm xong
 
 Bấm một thẻ để mở chế độ; nút **Trang chính** (hoặc Esc) để quay lại, mỗi chế độ giữ nguyên việc đang làm.
 Khi đang ở một chế độ, **thanh đầu** có nút chuyển thẳng sang chế độ khác – hoặc **Ctrl+1** (tRemote), **Ctrl+2** (tRecord),
-**Ctrl+3** (tShare – trình chiếu).
+**Ctrl+3** (tShare – trình chiếu), **Ctrl+4** (tTVKit – soạn màn hình TV).
 
 **Thanh đầu:** bấm **logo / tên app** (góc trái) để mở **Giới thiệu**. Bên phải: **nút phiên bản** · **Ngôn ngữ** (VI / EN) ·
 **Cỡ chữ** (90 – 175 %) · **Hướng dẫn** (F1) · **Giới thiệu** · **Cài đặt** (Ctrl+,).
@@ -37,8 +37,20 @@ Khi đang ở một chế độ, **thanh đầu** có nút chuyển thẳng sang
 
 ## 3. tRemote – Điều khiển từ xa
 
-Hai máy **cùng mạng nội bộ** (cùng router, hoặc cùng VPN). Kết nối thẳng giữa hai máy, không qua máy chủ nào, không cần tài khoản,
-không cần Internet. Mọi dữ liệu (hình, chuột, phím, clipboard, mật khẩu) được **mã hóa đầu cuối** (X25519 + ChaCha20-Poly1305).
+Hai máy **cùng mạng nội bộ** (cùng router, hoặc cùng VPN) kết nối thẳng với nhau, không qua máy chủ nào, không cần tài khoản, không
+cần Internet. Hai máy **ở hai nơi khác nhau** vẫn kết nối được **bằng ID qua Internet** khi máy được điều khiển bật *Cho phép kết nối qua
+Internet* (xem dưới). Mọi dữ liệu (hình, chuột, phím, clipboard, tệp, mật khẩu) luôn được **mã hóa đầu cuối** (X25519 + ChaCha20-Poly1305).
+
+### Kết nối qua Internet bằng ID (không cần chung mạng)
+
+- Trên máy cần được điều khiển: tích **Nhận kết nối** và **Cho phép kết nối qua Internet bằng ID**. Dòng dưới hiện *Online qua Internet –
+  máy khác gõ ID … là kết nối được*. Không cần mở cổng router, đi được qua mạng 4G / NAT / tường lửa công ty cho phép HTTPS.
+- Trên máy điều khiển: gõ **ID 9 số** như bình thường. Không thấy máy đó trong mạng nội bộ thì tDesKit tự đi qua Internet (thanh phiên vẫn
+  như cũ). Vẫn cần mật khẩu và Chấp nhận như trong LAN; ID được kiểm bằng khoá của máy kia nên không ai giả được.
+- Đường đi qua **máy chủ chuyển tiếp của tinsoftware** (Cloudflare): máy chủ chỉ chuyển dữ liệu đã mã hóa đầu cuối, **không xem được** màn hình,
+  phím, tệp hay mật khẩu; chỉ biết ID và địa chỉ IP để ghép hai máy, chặn dò (thử quá nhiều lần → tạm từ chối).
+- Máy chạy **chế độ dịch vụ Windows** cũng online qua Internet nếu bật lựa chọn này trước khi cài / cập nhật dịch vụ – kết nối được cả khi
+  máy khoá màn hình hoặc vừa khởi động lại.
 
 ### Trên máy cần được điều khiển (VD máy Windows / Linux làm máy build)
 
@@ -134,7 +146,49 @@ Nhiều người cùng xem màn hình của bạn trong mạng nội bộ / VPN 
 - Trình chiếu và điều khiển từ xa dùng chung cổng nhận kết nối: đang trình chiếu vẫn bật / tắt nhận điều khiển ở tRemote được.
 - Đóng tin nhắn, mật khẩu, cửa sổ riêng tư trước khi trình chiếu.
 
-## 6. Dòng lệnh
+**Chiếu lên TV** (Android TV / Google TV đã cài app tDesKit):
+
+1. Mở app tDesKit trên TV. Trong tShare trên máy tính, nhập **địa chỉ TV** và **mã PIN** đang hiện, bấm **Chiếu lên TV**. Lần sau không cần PIN.
+2. TV hiện màn hình máy tính sau vài giây. Bấm **Dừng trình chiếu** thì TV tự về tTVKit; bấm **Về tTVKit** thì chỉ TV thôi xem, người khác vẫn xem.
+3. TV cũng tự vào xem được: trên TV chọn **Xem trình chiếu (tShare)**, chọn máy tính, nhập mã tham gia bằng remote.
+
+- Chỉ có hình, **chưa có tiếng**. Hình tối đa 1920×1080, 20 hình/giây.
+- TV nối ngược về máy tính ở cổng 47590: lần đầu Windows hỏi tường lửa thì chọn **Cho phép** (mạng Riêng tư).
+
+## 6. tTVKit – Soạn màn hình TV
+
+Soạn màn hình chờ mang thương hiệu cho **Android TV / Google TV** ngay trên máy tính, xem trước rồi gửi sang TV. TV cần cài app
+**tDesKit cho Android TV** (từ Android 6.0). TV Samsung (Tizen) và LG (webOS) không cài được app này – dùng thêm một hộp Google TV.
+
+1. Mở tDesKit › **tTVKit** (Ctrl+4). Cột trái có 5 phần: **Thương hiệu** (logo, tên, câu giới thiệu, bố cục, màu nhấn), **Nền** (màu
+   chuyển hoặc ảnh và video), **Giờ, lịch, thời tiết**, **Thông báo** (đặt được giờ và ngày hiện), **Mã QR** (link hoặc Wi-Fi cho khách).
+2. Khung bên phải là màn hình TV thu nhỏ, đổi ngay theo từng thay đổi. Bấm một ảnh trong danh sách để xem ảnh đó trên nền.
+3. Trên TV, mở app tDesKit: màn hình hiện **địa chỉ** và **mã PIN** 6 số. Nhập vào khung **Gửi sang TV** rồi bấm **Gửi sang TV** – TV nhận
+   xong sẽ hiện luôn. PIN chỉ cần nhập **lần đầu cho mỗi TV**; sau đó để trống ô PIN.
+4. **Lấy từ TV** đưa hồ sơ đang dùng trên TV về máy tính để sửa. **Lưu hồ sơ** ghi ra một file `.zip` gồm cài đặt, logo, ảnh, video – mở
+   lại được ở đây hoặc trên TV; muốn nhiều TV giống nhau thì gửi cùng hồ sơ đó lần lượt cho từng TV.
+
+- Gửi sang TV **thay toàn bộ** cài đặt, logo và ảnh đang có trên TV đó. Muốn giữ bản cũ thì bấm **Lấy từ TV** rồi **Lưu hồ sơ** trước.
+- Bản đang soạn tự lưu trên máy; đóng app mở lại vẫn còn. Mã PIN không được lưu; máy tính giữ một khóa ghép riêng cho từng TV (mã hóa trên máy này). Muốn hủy ghép: trên TV chọn
+  **Quên máy tính, điện thoại đã ghép**.
+- Đã soạn màn hình rồi thì mở app tDesKit trên TV là hiện tTVKit ngay. Bấm **OK** hoặc **Back** trên remote để ra bảng chọn (địa chỉ, mã PIN, tShare).
+- PC điều khiển được TV khi app tDesKit **đang mở** trên TV. Khi TV đang ở app khác, hoặc đang hiện màn hình chờ của Android, TV không nhận lệnh.
+- **Bố cục mẫu** (đầu cột bên trái) đổi nhanh cách bày: tối giản, lễ tân, phòng họp, văn phòng, cửa hàng, gia đình, lịch vạn niên, di chuyển.
+  Logo, chữ, màu, ảnh giữ nguyên. Trên TV, đang xem tTVKit thì bấm **trái / phải** trên remote cũng chuyển được.
+- **Widget:** lời chào khách, lịch tháng, lịch tuần, lịch vạn niên, đếm ngược, ngày lễ sắp tới, trích dẫn, giờ thế giới, QR kết nối Wi-Fi – hiện theo thứ tự bạn bật.
+  Hết chỗ thì app báo tên widget không hiện. **Ngày riêng** ghi mỗi dòng một ngày: `24/12/2026 Khai trương`, `15/8 âm Giỗ ông`, `28/12 Sinh nhật Lan`.
+- **Chữ chạy** (mục Thông báo) nối các thông báo thành một dòng trôi liên tục trên TV.
+- **Chiếu màn hình PC** đưa màn hình máy tính lên TV – xem mục 5.
+- **Cập nhật app TV** tải bản mới nhất của app tDesKit cho Android TV rồi gửi sang TV đã ghép. Không vào được Internet thì chọn tệp APK có sẵn.
+  TV có thể hỏi xác nhận – dùng remote làm theo. App trên TV cũng tự kiểm tra bản mới mỗi ngày.
+- Ảnh lớn hơn 4K được thu nhỏ và xoay đúng chiều khi thêm. Video và ảnh WebP cần ffmpeg để hiện trong khung xem trước; không có ffmpeg
+  vẫn gửi được, khung xem trước chỉ ghi tên file.
+- Nhiệt độ trong khung xem trước là số minh họa – TV tự lấy thời tiết thật (nguồn MET Norway).
+- Máy tính và TV nối thẳng với nhau trong mạng nội bộ, không mã hóa đường truyền: chỉ gửi trong mạng bạn tin cậy, và chỉ dùng Wi-Fi dành
+  cho khách trong mã QR.
+- Hiện vẽ gần giống TV, chưa có: ảnh trôi chậm, chuyển cảnh, khối di chuyển của bố cục *Di chuyển*.
+
+## 7. Dòng lệnh
 
 `tDesKit-cli` (hoặc `tDesKit` kèm tham số) chạy không cần cửa sổ:
 
@@ -149,22 +203,26 @@ tDesKit-cli --screens     (kèm trạng thái chụp: desktop=locked / rdp-off /
 tDesKit-cli --connect 432374671 --password <mk> --send a.zip --send b.pdf      (gửi tệp – lưu ở Tải về\tDesKit máy kia)
 tDesKit-cli --connect 432374671 --password <mk> --get "C:\Users\Public\log.txt" --ls "C:\Users\Public"
 tDesKit-cli --host --present 123456 [--present-screen 0]                    (trình chiếu, người xem vào bằng mã 123456)
+tDesKit-cli --host --relay ...     ·     tDesKit-cli --connect <ID> [--no-relay | --relay-only]     (qua Internet bằng ID)
 tDesKit-cli --service-install [--fixed-password <mk cố định>]  ·  --service-uninstall  ·  --service-status   (Windows, quyền quản trị)
 tDesKit-cli --record-screen video.mp4 --region 0,0,1920,1080 --canvas 1080x1920 --fit fill --seconds 30
+tDesKit-cli --tv-check hoso.zip                                             (kiểm tra hồ sơ tTVKit)
+tDesKit-cli --tv-send hoso.zip --tv 192.168.1.20 --pin 123456 [--preview]   (gửi sang TV)
+tDesKit-cli --tv-get hoso.zip --tv 192.168.1.20 --pin 123456                (lấy hồ sơ từ TV)
 tDesKit-cli --selftest-crypto
 ```
 
 `--host` dành cho máy không có ai ngồi (máy build, máy chủ): ai có mật khẩu là vào – chỉ chạy khi bạn chủ động cho phép;
 mật khẩu lấy từ `--password` hoặc biến môi trường `TDK_PASSWORD` (không có thì app tạo mật khẩu một lần và in ra).
 
-## 7. Hỏi đáp
+## 8. Hỏi đáp
 
 - **Không tìm thấy / không kết nối được?** Hai máy phải cùng mạng; máy kia đã tích *Nhận kết nối* và bấm **Mở tường lửa…** (nếu app
   báo); mạng Windows đặt là Riêng (Private). Thử kết nối thẳng bằng địa chỉ IP và `ping` địa chỉ máy kia.
-- **Có cần Internet / tài khoản không?** Không. Bản này chỉ kết nối trực tiếp trong mạng nội bộ / VPN.
-- **Điều khiển máy ở nơi khác (ngoài mạng nội bộ)?** Hiện dùng một VPN đưa hai máy vào chung mạng (VPN công ty, Tailscale, ZeroTier,
-  WireGuard…) rồi nhập **địa chỉ IP VPN** của máy kia (tìm theo ID / alias chỉ chạy trong cùng mạng con). **Không mở cổng 47590 ra
-  Internet** trên router. Kết nối thẳng qua Internet bằng ID (máy chủ hẹn gặp + chuyển tiếp mã hóa đầu cuối) nằm trong lộ trình.
+- **Có cần Internet / tài khoản không?** Không cần tài khoản. Trong mạng nội bộ / VPN không cần Internet; ở hai nơi khác nhau thì cần
+  Internet để đi qua máy chủ chuyển tiếp.
+- **Điều khiển máy ở nơi khác (ngoài mạng nội bộ)?** Bật *Cho phép kết nối qua Internet bằng ID* trên máy đó rồi gõ ID (mục 3). Vẫn dùng
+  được VPN (nhập địa chỉ IP VPN). **Không mở cổng 47590 ra Internet** trên router.
 - **Máy kia đang khoá màn hình / ở màn hình đăng nhập thì sao?** Cài **chế độ dịch vụ Windows** trên máy đó (mục 3) – không có dịch vụ thì
   Windows không cho chương trình thường chụp / điều khiển màn hình khoá, UAC, Ctrl+Alt+Del.
 - **Hình bị giật?** Chọn chất lượng *Nhanh*, dùng dây mạng thay Wi-Fi, hoặc thu nhỏ cửa sổ phiên.
