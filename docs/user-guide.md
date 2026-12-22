@@ -122,11 +122,13 @@ over the Internet* (see below). Everything (screen, mouse, keys, clipboard, file
 - **Typing Vietnamese / accented text:** use the input method (Unikey, EVKey…) **on the controlling computer** – composed text is sent as is.
   Shortcuts (Ctrl+C, F5…) are sent as keys.
 - You can control several computers at once – one window each.
-- **File transfer:** in the session window click **Files** – the top shows the other computer's folders (double-click to open a folder,
-  **Download to this computer** for the selected files), the bottom shows the progress of each file. **Send files to the other computer…**
-  or **drag files** onto the session window / Files window. Downloads go to `Downloads\tDesKit` on this computer (**Open download
-  folder**), sent files to `Downloads\tDesKit` on the other computer. Only while the session has control; files travel in the
-  end-to-end encrypted channel.
+- **File transfer:** in the session window click **Files** – a two-pane window: left **This computer**, right **Other computer**
+  (double-click to open a folder, ↑ to go up, type a path and press Enter). Select **files or whole folders** (Ctrl / Shift for several)
+  and click **Send to other computer →** or **← Download to this computer**: the target is the folder open in the other pane, folders are
+  copied with all subfolders. Double-click a file = transfer it right away; **drag** files / folders from Explorer onto the session or
+  Files window = send to the folder open on the other computer. The bottom shows each file's progress. Name clashes get (2), (3)… –
+  nothing is overwritten. Only while the session has control; files travel in the end-to-end encrypted channel. Older versions on the
+  other computer (before 0.1.12): sent files go to `Downloads\tDesKit` there, and only single files can be downloaded.
 - Windows does not allow simulating **Ctrl+Alt+Del** or the admin prompt (UAC) – a Windows security limit.
 
 ## 4. tRecord – Screen recorder (preview)
@@ -176,11 +178,13 @@ control, clipboard or files.
 Design a branded screensaver for **Android TV / Google TV** on the PC, preview it, then send it to the TV. The TV needs the
 **tDesKit app for Android TV** (Android 6.0 or later). Samsung (Tizen) and LG (webOS) TVs cannot install it – add a Google TV box.
 
-1. Open tDesKit › **tTVKit** (Ctrl+4). The left column has 5 parts: **Brand** (logo, name, tagline, layout, accent color), **Background**
-   (gradient or photos and videos), **Time, date, weather**, **Notices** (with hours and days), **QR code** (link or guest Wi-Fi).
+1. Open tDesKit › **tTVKit** (Ctrl+4). The left column holds **Brand** (logo, name, tagline, layout), **Fonts and colors**, **Background**
+   (gradient with a pattern, or photos and videos), **Time, date, weather**, **Notices** (with hours and days), **QR code** (link or guest Wi-Fi) and
+   **Apps on the TV**.
 2. The frame on the right is a scaled-down TV screen that follows every change. Click a photo in the list to see it as the background.
 3. On the TV, open the tDesKit app: it shows its **address** and a 6-digit **PIN**. Enter them under **Send to TV**, then click
    **Send to TV** – the TV shows the new screen as soon as it is received. The PIN is only needed **the first time for each TV**; leave it empty afterwards.
+   The app remembers the last TV and fills it in next time; the arrow next to the address lists the TVs used before.
 4. **Get from TV** brings the profile now on the TV to the PC for editing. **Save profile** writes one `.zip` file with the settings, logo,
    photos and videos – open it here or on the TV; for several identical TVs, send the same profile to each TV in turn.
 
@@ -190,10 +194,19 @@ Design a branded screensaver for **Android TV / Google TV** on the PC, preview i
 - Once a screen has been designed, opening tDesKit on the TV shows tTVKit right away. Press **OK** or **Back** on the remote for the menu (address, PIN, tShare).
 - The PC can control the TV while the tDesKit app is **open** on it – not while the TV is in another app or showing the Android screensaver.
 - **Ready-made layouts** (top of the left column) switch the arrangement in one click: minimal, reception, meeting room, office, shop, family,
-  lunar almanac, moving. Your logo, text, colors and photos stay. While the TV shows tTVKit, **left / right** on the remote also switches.
+  lunar almanac, moving. Your logo, text, colors and photos stay. While the TV shows tTVKit, **left / right** on the remote also switches;
+  the cycle includes **Your layout**, which returns to the screen you designed.
 - **Widgets:** guest welcome, month and week calendars, lunar almanac, countdown, upcoming holidays, quotes, world clock, Wi-Fi QR code – shown in the order you turn
   them on. When space runs out, the app names the ones left out. Enter **own dates** one per line, day first: `24/12/2026 Opening day`, `28/12 Lan's birthday`;
   add `âm` after the date for a lunar date.
+- **Fonts and colors:** 6 font sets with full Vietnamese support, 10 color themes, or pick your own text, clock and accent colors.
+- **Background patterns** (when the background type is *Gradient*): waves, hills, honeycomb, dots, rays, bokeh, starry sky, polygons, blossoms. They follow the background and accent colors.
+- **Clock style:** digital, analog, LED, flip cards; turn on **Show seconds** if needed.
+- **Apps on the TV:** click **Get the app list from the TV**, tick the apps you use most (YouTube, Apple TV…), use **Move earlier** to reorder, then **Send to TV**. While the TV
+  shows tTVKit, press **down** for the app row, left / right to choose, **OK** to open, **Back** to close.
+- **Show tTVKit when the TV turns on:** turn this on in the app's menu on the TV. tTVKit then appears after the TV starts or wakes up, even if the maker does not allow changing the home screen.
+  If the TV asks for *Display over other apps*, allow it. Some makers also block apps from starting by themselves – look for that option in the TV settings.
+- Fonts, text colors, patterns, clock styles, the app row and showing at start-up need TV app **0.5.0** or later.
 - **Scrolling text** (under Notices) joins the notices into one line that keeps moving on the TV.
 - **Show PC screen** puts the computer screen on the TV – see section 5.
 - **Update TV app** downloads the latest tDesKit app for Android TV and sends it to the paired TV. Without Internet access, choose an APK file you
@@ -203,6 +216,7 @@ Design a branded screensaver for **Android TV / Google TV** on the PC, preview i
 - The temperature in the preview is a sample – the TV gets the real weather itself (source: MET Norway).
 - The PC and the TV connect directly on the local network without encryption: send only on a network you trust, and use only a guest Wi-Fi
   in the QR code.
+- **Input tool (Unikey, EVKey…) not working?** Windows blocks it when tDesKit runs as administrator. Close the app and open it normally, or run the input tool as administrator.
 - The preview is close to the TV but does not show slow photo motion, transitions or the moving block of the *Moving* layout.
 
 ## 7. Command line
@@ -243,5 +257,11 @@ access; the password comes from `--password` or the `TDK_PASSWORD` environment v
 - **What if the other computer is locked / at the sign-in screen?** Install **Windows service mode** on that computer (section 3) – without
   the service Windows does not let normal programs capture or control the lock screen, UAC or Ctrl+Alt+Del.
 - **Choppy picture?** Choose *Fast* quality, use a cable instead of Wi-Fi, or make the session window smaller.
+- **Frozen picture / 0 fps while the other computer is open in Remote Desktop (mstsc)?** When the Remote Desktop window is **minimized**,
+  Windows stops drawing that session's screen, so nothing can capture it (other tools too). Fix: restore the Remote Desktop window; or on
+  **the computer running Remote Desktop** click **Keep RDP picture** (shown on the tDesKit session bar when this happens – it sets Windows'
+  `RemoteDesktop_SuppressWhenMinimized`, no admin rights needed), then close and reopen Remote Desktop; or install **Windows service mode**
+  on the controlled computer (the service runs on the main screen, independent of Remote Desktop). If the Remote Desktop window was
+  **closed**, only service mode can connect.
 - **Privacy:** screen, input, clipboard and recordings never go through a server and are not sent to tinsoftware. Only control /
   record computers you own or whose user agrees.
