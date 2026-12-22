@@ -24,7 +24,8 @@ with pixel-exact regions. One window, 2 modes that work today: **tRemote** remot
 ## 2. Home screen
 
 Click a card to open a mode; **Home** (or Esc) goes back, each mode keeps its work.
-Inside a mode the **header** has buttons to jump to the other mode – or **Ctrl+1** (tRemote), **Ctrl+2** (tRecord), **Ctrl+3** (tShare – presenting).
+Inside a mode the **header** has buttons to jump to the other mode – or **Ctrl+1** (tRemote), **Ctrl+2** (tRecord), **Ctrl+3** (tShare – presenting),
+**Ctrl+4** (tTVKit – TV screens).
 
 **Header:** click the **logo / app name** (top left) to open **About**. On the right: **version button** · **Language** (VI / EN) ·
 **Text size** (90 – 175 %) · **Guide** (F1) · **About** · **Settings** (Ctrl+,).
@@ -39,9 +40,21 @@ The **version button** always shows the version in use; its colour shows the upd
 
 ## 3. tRemote – Remote desktop
 
-Both computers must be **on the same local network** (same router, or the same VPN). The connection is direct between the two
-machines – no server, no account, no Internet needed. Everything (screen, mouse, keys, clipboard, password) is **end-to-end encrypted**
+Two computers **on the same local network** (same router, or the same VPN) connect directly – no server, no account, no Internet needed.
+Computers **in different places** can still connect **by ID over the Internet** when the controlled computer turns on *Allow connections
+over the Internet* (see below). Everything (screen, mouse, keys, clipboard, files, password) is always **end-to-end encrypted**
 (X25519 + ChaCha20-Poly1305).
+
+### Connect over the Internet by ID (no shared network needed)
+
+- On the computer to be controlled: tick **Accept connections** and **Allow connections over the Internet by ID**. The line below shows
+  *Online over the Internet – others connect by typing ID …*. No port forwarding; works through 4G / NAT / company firewalls that allow HTTPS.
+- On the controlling computer: type the **9-digit ID** as usual. If that computer is not on the local network, tDesKit goes over the Internet
+  automatically. Password and Accept are still required, as on the LAN; the ID is checked against the other computer's key, so it cannot be faked.
+- Traffic goes through the **tinsoftware relay server** (Cloudflare): it only forwards end-to-end encrypted data and **cannot see** the screen,
+  keys, files or passwords; it only knows the ID and IP address to pair the two computers and to block guessing (too many attempts → refused for a while).
+- A computer running **Windows service mode** is online over the Internet too if this option is on before installing / updating the service –
+  reachable even at the lock screen or right after a restart.
 
 ### On the computer to be controlled (e.g. a Windows / Linux build machine)
 
@@ -145,7 +158,50 @@ control, clipboard or files.
 - Presenting and remote control share the connection port: you can still turn remote control on / off in tRemote while presenting.
 - Close chats, passwords and private windows before presenting.
 
-## 6. Command line
+**Show on TV** (Android TV / Google TV with the tDesKit app installed):
+
+1. Open the tDesKit app on the TV. In tShare on the PC, enter the **TV address** and the **PIN** it shows, then click **Show on TV**. No PIN is needed next time.
+2. The TV shows the PC screen after a few seconds. **Stop presenting** returns the TV to tTVKit; **Back to tTVKit** only stops the TV, other viewers keep watching.
+3. The TV can also join by itself: choose **Watch a presentation (tShare)** on the TV, pick the computer and enter the join code with the remote.
+
+- Picture only, **no sound yet**. Up to 1920×1080 at 20 frames per second.
+- The TV connects back to the PC on port 47590: if Windows Firewall asks the first time, choose **Allow** (Private networks).
+
+## 6. tTVKit – Design TV screens
+
+Design a branded screensaver for **Android TV / Google TV** on the PC, preview it, then send it to the TV. The TV needs the
+**tDesKit app for Android TV** (Android 6.0 or later). Samsung (Tizen) and LG (webOS) TVs cannot install it – add a Google TV box.
+
+1. Open tDesKit › **tTVKit** (Ctrl+4). The left column has 5 parts: **Brand** (logo, name, tagline, layout, accent color), **Background**
+   (gradient or photos and videos), **Time, date, weather**, **Notices** (with hours and days), **QR code** (link or guest Wi-Fi).
+2. The frame on the right is a scaled-down TV screen that follows every change. Click a photo in the list to see it as the background.
+3. On the TV, open the tDesKit app: it shows its **address** and a 6-digit **PIN**. Enter them under **Send to TV**, then click
+   **Send to TV** – the TV shows the new screen as soon as it is received. The PIN is only needed **the first time for each TV**; leave it empty afterwards.
+4. **Get from TV** brings the profile now on the TV to the PC for editing. **Save profile** writes one `.zip` file with the settings, logo,
+   photos and videos – open it here or on the TV; for several identical TVs, send the same profile to each TV in turn.
+
+- Sending **replaces everything** on that TV: settings, logo and photos. To keep the old version, click **Get from TV**, then **Save profile** first.
+- The current design is saved on this PC automatically and is still there next time. The PIN is never saved; the PC keeps a separate
+  pairing key for each TV (encrypted on this PC). To unpair, choose **Forget paired computers and phones** on the TV.
+- Once a screen has been designed, opening tDesKit on the TV shows tTVKit right away. Press **OK** or **Back** on the remote for the menu (address, PIN, tShare).
+- The PC can control the TV while the tDesKit app is **open** on it – not while the TV is in another app or showing the Android screensaver.
+- **Ready-made layouts** (top of the left column) switch the arrangement in one click: minimal, reception, meeting room, office, shop, family,
+  lunar almanac, moving. Your logo, text, colors and photos stay. While the TV shows tTVKit, **left / right** on the remote also switches.
+- **Widgets:** guest welcome, month and week calendars, lunar almanac, countdown, upcoming holidays, quotes, world clock, Wi-Fi QR code – shown in the order you turn
+  them on. When space runs out, the app names the ones left out. Enter **own dates** one per line, day first: `24/12/2026 Opening day`, `28/12 Lan's birthday`;
+  add `âm` after the date for a lunar date.
+- **Scrolling text** (under Notices) joins the notices into one line that keeps moving on the TV.
+- **Show PC screen** puts the computer screen on the TV – see section 5.
+- **Update TV app** downloads the latest tDesKit app for Android TV and sends it to the paired TV. Without Internet access, choose an APK file you
+  already have. The TV may ask for confirmation – follow it with the remote. The TV app also checks for new versions once a day.
+- Photos larger than 4K are reduced and rotated upright when added. Videos and WebP photos need ffmpeg to appear in the preview; without
+  it they can still be sent, and the preview only shows the file name.
+- The temperature in the preview is a sample – the TV gets the real weather itself (source: MET Norway).
+- The PC and the TV connect directly on the local network without encryption: send only on a network you trust, and use only a guest Wi-Fi
+  in the QR code.
+- The preview is close to the TV but does not show slow photo motion, transitions or the moving block of the *Moving* layout.
+
+## 7. Command line
 
 `tDesKit-cli` (or `tDesKit` with arguments) runs without a window:
 
@@ -160,22 +216,26 @@ tDesKit-cli --screens     (with capture state: desktop=locked / rdp-off / rdp)
 tDesKit-cli --connect 432374671 --password <pw> --send a.zip --send b.pdf      (send files – saved in Downloads\tDesKit there)
 tDesKit-cli --connect 432374671 --password <pw> --get "C:\Users\Public\log.txt" --ls "C:\Users\Public"
 tDesKit-cli --host --present 123456 [--present-screen 0]                     (present; viewers join with code 123456)
+tDesKit-cli --host --relay ...     ·     tDesKit-cli --connect <ID> [--no-relay | --relay-only]     (over the Internet by ID)
 tDesKit-cli --service-install [--fixed-password <fixed pw>]  ·  --service-uninstall  ·  --service-status   (Windows, administrator)
 tDesKit-cli --record-screen video.mp4 --region 0,0,1920,1080 --canvas 1080x1920 --fit fill --seconds 30
+tDesKit-cli --tv-check profile.zip                                             (check a tTVKit profile)
+tDesKit-cli --tv-send profile.zip --tv 192.168.1.20 --pin 123456 [--preview]   (send to the TV)
+tDesKit-cli --tv-get profile.zip --tv 192.168.1.20 --pin 123456                (get the profile from the TV)
 tDesKit-cli --selftest-crypto
 ```
 
 `--host` is for unattended machines (build machines, servers): anyone with the password gets in – run it only when you mean to allow
 access; the password comes from `--password` or the `TDK_PASSWORD` environment variable (otherwise a one-time password is generated and printed).
 
-## 7. FAQ
+## 8. FAQ
 
 - **Not found / cannot connect?** Both computers must be on the same network; the other one has *Accept connections* ticked and clicked
   **Open firewall…** (if the app suggests it); the Windows network is set to Private. Try connecting by IP address and `ping` the other computer.
-- **Do I need Internet / an account?** No. This version connects directly on the local network / VPN.
-- **Controlling a computer elsewhere (outside the local network)?** For now, put both computers on the same network with a VPN (company VPN,
-  Tailscale, ZeroTier, WireGuard…) and type the other computer's **VPN IP address** (ID / alias lookup only works within the same subnet).
-  **Do not forward port 47590** on your router. Direct Internet connections by ID (rendezvous server + end-to-end encrypted relay) are on the roadmap.
+- **Do I need Internet / an account?** No account. On a local network / VPN no Internet is needed; in different places Internet is needed
+  to go through the relay server.
+- **Controlling a computer elsewhere (outside the local network)?** Turn on *Allow connections over the Internet by ID* on that computer and
+  type its ID (section 3). A VPN still works too (type the VPN IP). **Do not forward port 47590** on your router.
 - **What if the other computer is locked / at the sign-in screen?** Install **Windows service mode** on that computer (section 3) – without
   the service Windows does not let normal programs capture or control the lock screen, UAC or Ctrl+Alt+Del.
 - **Choppy picture?** Choose *Fast* quality, use a cable instead of Wi-Fi, or make the session window smaller.
