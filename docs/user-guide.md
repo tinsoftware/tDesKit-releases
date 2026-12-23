@@ -183,27 +183,63 @@ control, clipboard or files.
 Design a branded screensaver for **Android TV / Google TV** on the PC, preview it, then send it to the TV. The TV needs the
 **tDesKit app for Android TV** (Android 6.0 or later). Samsung (Tizen) and LG (webOS) TVs cannot install it – add a Google TV box.
 
-1. Open tDesKit › **tTVKit** (Ctrl+4). The left column holds **Brand** (logo, name, tagline, layout), **Fonts and colors**, **Background**
-   (gradient with a pattern, or photos and videos), **Time, date, weather**, **Notices** (with hours and days), **QR code** (link or guest Wi-Fi) and
-   **Apps on the TV**.
+**Installing the app on a TV for the first time** – click **Install app on TV** in the toolbar and follow 3 steps:
+
+1. **Prepare the TV** (once, with the remote): Settings › System › About › press **OK 7 times** on *Android TV OS build*; go back to
+   System › **Developer options** and turn on **USB debugging** (and **Wireless debugging** if present). No cable needed.
+2. **Choose the TV:** the app finds TVs on the network. If yours is missing, enter its IP (TV: Settings › Network & Internet). If the TV only has
+   Wireless debugging, open *Pair device with pairing code* on it and enter the 6-digit code and port shown.
+3. **Install:** when the TV asks, tick **Always allow** and choose **Allow**. The app installs, grants permissions and pairs with the PC, no PIN needed.
+   Turn debugging off afterwards.
+
+Google's ADB tool (about 8 MB) and the TV app are downloaded only when you use this feature.
+
+**Design and send:**
+
+1. Open tDesKit › **tTVKit** (Ctrl+4). Settings are grouped in vertical tabs on the left: **Layout** (ready-made layouts, arrangement, video), **Occasions** (templates, greeting),
+   **Brand** (logo, name, tagline), **Text, colors**, **Background** (with music), **Time, weather**, **Widgets**, **Schedule**, **Notices, QR**, **Apps on the TV**.
+   In a low window the tabs show icons only; point at one to see its name.
+   Layouts and occasions are picked from thumbnails drawn with your own logo, colors and content.
 2. The frame on the right is a scaled-down TV screen that follows every change. Click a photo in the list to see it as the background.
 3. On the TV, open the tDesKit app: it shows its **address** and a 6-digit **PIN**. Enter them under **Send to TV**, then click
    **Send to TV** – the TV shows the new screen as soon as it is received. The PIN is only needed **the first time for each TV**; leave it empty afterwards.
    The app remembers the last TV and fills it in next time; the arrow next to the address lists the TVs used before.
+   If the router gives the TV a new IP, the app finds the paired TV again (TV app 0.6.1 or later, open on the TV).
 4. **Get from TV** brings the profile now on the TV to the PC for editing. **Save profile** writes one `.zip` file with the settings, logo,
    photos and videos – open it here or on the TV; for several identical TVs, send the same profile to each TV in turn.
+
+**TV events** – click **Events** in the toolbar while the tDesKit app is open on a paired TV. Everything here takes effect on the TV at once, without sending the profile again.
+**Show full screen on TV** uses the whole screen; **Back to tTVKit screen** returns.
+
+- **Lucky wheel:** paste names or prizes, type the current prize, click **Spin** (or press **OK** on the remote). Turn on *Draw numbers instead of names* for a number draw.
+  Winners leave the wheel and go into a list; **Copy** puts it on the clipboard for Excel.
+- **Guests:** turn on *Accept messages*. Guests on the same Wi-Fi as the TV scan the QR code and send text and photos, no app needed. Messages wait until you click **Approve**.
+  With *Guests scan the code on TV to join* on the Wheel tab, guests add their own names. When finished, turn it off or click **New QR code**.
+- **Queue:** **Call next** (F9), **Call again** (F10). The TV chimes, and reads the number if it has a voice for the current language.
+- **Timer:** count down a number of minutes, or run a stopwatch from 0; pause or add minutes. At zero it chimes and counts the overtime.
+- **Score:** two team names, plus and minus points.
+- **Sold out:** double-click an item of the menu now on the TV to mark it sold out or available.
+- A phone works too: open the customization page from the QR code in the TV app and find the events section.
+
+**Good to know:**
 
 - Sending **replaces everything** on that TV: settings, logo and photos. To keep the old version, click **Get from TV**, then **Save profile** first.
 - The current design is saved on this PC automatically and is still there next time. The PIN is never saved; the PC keeps a separate
   pairing key for each TV (encrypted on this PC). To unpair, choose **Forget paired computers and phones** on the TV.
 - Once a screen has been designed, opening tDesKit on the TV shows tTVKit right away. Press **OK** or **Back** on the remote for the menu (address, PIN, tShare).
 - The PC can control the TV while the tDesKit app is **open** on it – not while the TV is in another app or showing the Android screensaver.
-- **Ready-made layouts** (top of the left column) switch the arrangement in one click: minimal, reception, meeting room, office, shop, family,
+- **Ready-made layouts** (Layout tab) switch the arrangement in one click: minimal, reception, meeting room, office, shop, family, hotel, café,
+  classroom, world clock,
   lunar almanac, moving. Your logo, text, colors and photos stay. While the TV shows tTVKit, **left / right** on the remote also switches;
   the cycle includes **Your layout**, which returns to the screen you designed.
-- **Widgets:** guest welcome, month and week calendars, lunar almanac, countdown, upcoming holidays, quotes, world clock, Wi-Fi QR code – shown in the order you turn
-  them on. When space runs out, the app names the ones left out. Enter **own dates** one per line, day first: `24/12/2026 Opening day`, `28/12 Lan's birthday`;
+- **Widgets:** guest welcome, month and week calendars, lunar almanac, countdown, upcoming holidays, quotes, world clock, Wi-Fi QR code, staff birthdays, meeting rooms, payment QR (VietQR, Vietnamese banks), rates and gold price,
+  timer, scoreboard, wishes QR, now serving – shown in the order you turn them on. When space runs out, the app names the ones left out. Enter **own dates** one per line, day first: `24/12/2026 Opening day`, `28/12 Lan's birthday`;
   add `âm` after the date for a lunar date.
+  Staff birthdays: `Nguyen Van An 15/08/1990` (day first), or paste two columns from Excel. Meeting rooms: `24/12 09:00-10:30 Room A | Weekly meeting`; use `T2`…`CN` (Monday…Sunday)
+  instead of the date for a weekly booking. Test the payment QR with your own banking app before using it. Automatic rates update once a day and are for reference only; type your own shop's prices by hand.
+- **Menu, price list** (Layout tab): one item per line, e.g. `Iced coffee | 25.000`; a line ending in `:` is a group name. Long menus turn pages by themselves.
+- **Schedule:** turn on automatic holiday templates so Tet, Christmas and others appear and go away by themselves, or add your own rules, e.g. the menu from 06:00 to 10:00 and a video in the afternoon.
+  Rules higher in the list win. A schedule only changes what is showing; the screen you designed stays as it is.
 - **Fonts and colors:** 6 font sets with full Vietnamese support, 10 color themes, or pick your own text, clock and accent colors.
 - **Background patterns** (when the background type is *Gradient*): waves, hills, honeycomb, dots, rays, bokeh, starry sky, polygons, blossoms. They follow the background and accent colors.
 - **Clock style:** digital, analog, LED, flip cards; turn on **Show seconds** if needed.
@@ -211,6 +247,16 @@ Design a branded screensaver for **Android TV / Google TV** on the PC, preview i
   shows tTVKit, press **down** for the app row, left / right to choose, **OK** to open, **Back** to close.
 - **Show tTVKit when the TV turns on:** turn this on in the app's menu on the TV. tTVKit then appears after the TV starts or wakes up, even if the maker does not allow changing the home screen.
   If the TV asks for *Display over other apps*, allow it. Some makers also block apps from starting by themselves – look for that option in the TV settings.
+- **Occasion templates:** birthday, New Year, Lunar New Year (Tet), Mid-Autumn, Christmas, Women's Day, Teachers' Day, grand opening, wedding, guests, sale.
+  Each one sets the greeting, colors, pattern and effect; edit the greeting as you like. New Year, Tet and Christmas can also count down.
+  Type `{year}` to fill in the year and `{tet}` for the lunar year name. Choose **None** to go back to exactly the screen you had before.
+- **Animated effect** (Background section): fireworks, petals, balloons, confetti, hearts, snow. The preview draws a still picture; the TV animates it.
+- **Background music:** add MP3, M4A, AAC, OGG, OPUS, FLAC or WAV files (up to 200 MB each). The TV plays them in order, then repeats.
+- **Full-screen looping video:** choose it under **Layout**. Use files from this computer (played in order, then repeated) or paste the link of one
+  YouTube video. YouTube needs Internet access, may insert ads, and cannot play videos whose owner blocks embedding.
+- Only use music and video you have the right to play, especially in public places.
+- Events, schedules, the menu layout and the eight new widgets (birthdays, rooms, payment QR, rates, timer, score, wishes, now serving) need TV app **0.7.0** or later.
+- Occasion templates, effects, music and the video layout need TV app **0.6.0** or later.
 - Fonts, text colors, patterns, clock styles, the app row and showing at start-up need TV app **0.5.0** or later.
 - **Scrolling text** (under Notices) joins the notices into one line that keeps moving on the TV.
 - **Show PC screen** puts the computer screen on the TV – see section 5.
@@ -245,6 +291,8 @@ tDesKit-cli --record-screen video.mp4 --region 0,0,1920,1080 --canvas 1080x1920 
 tDesKit-cli --tv-check profile.zip                                             (check a tTVKit profile)
 tDesKit-cli --tv-send profile.zip --tv 192.168.1.20 --pin 123456 [--preview]   (send to the TV)
 tDesKit-cli --tv-get profile.zip --tv 192.168.1.20 --pin 123456                (get the profile from the TV)
+tDesKit-cli --tv-scan                                                          (find TVs on the network)
+tDesKit-cli --tv-install 192.168.1.20                                          (install the app on a TV with debugging on)
 tDesKit-cli --selftest-crypto
 ```
 
