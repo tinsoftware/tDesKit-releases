@@ -170,26 +170,61 @@ Nhiều người cùng xem màn hình của bạn trong mạng nội bộ / VPN 
 Soạn màn hình chờ mang thương hiệu cho **Android TV / Google TV** ngay trên máy tính, xem trước rồi gửi sang TV. TV cần cài app
 **tDesKit cho Android TV** (từ Android 6.0). TV Samsung (Tizen) và LG (webOS) không cài được app này – dùng thêm một hộp Google TV.
 
-1. Mở tDesKit › **tTVKit** (Ctrl+4). Cột trái có các phần: **Thương hiệu** (logo, tên, câu giới thiệu, bố cục), **Phông chữ, màu sắc**,
-   **Nền** (màu chuyển kèm họa tiết, hoặc ảnh và video), **Giờ, lịch, thời tiết**, **Thông báo** (đặt được giờ và ngày hiện), **Mã QR** (link hoặc Wi-Fi
-   cho khách), **App trên TV**.
+**Cài app lên TV lần đầu** – bấm **Cài app lên TV** trên thanh công cụ, làm theo 3 bước:
+
+1. **Chuẩn bị TV** (một lần, bằng remote): Cài đặt › Hệ thống › Giới thiệu › bấm **OK 7 lần** ở dòng *Bản dựng hệ điều hành Android TV*; quay lại
+   Hệ thống › **Tùy chọn cho nhà phát triển**, bật **Gỡ lỗi qua USB** (có **Gỡ lỗi không dây** thì bật luôn). Không cần dây cáp.
+2. **Chọn TV:** app tự dò TV trong mạng. Không thấy thì nhập IP (TV: Cài đặt › Mạng và Internet). TV chỉ có Gỡ lỗi không dây thì mở
+   *Ghép nối thiết bị bằng mã ghép nối* trên TV, nhập mã 6 số và cổng đang hiện.
+3. **Cài:** TV hỏi thì tích **Luôn cho phép** rồi chọn **Cho phép**. App tự cài, cấp quyền và ghép với máy tính, không cần PIN. Xong nên tắt Gỡ lỗi.
+
+Công cụ ADB của Google (khoảng 8 MB) và app TV chỉ được tải khi bạn dùng tính năng này.
+
+**Soạn và gửi:**
+
+1. Mở tDesKit › **tTVKit** (Ctrl+4). Cài đặt chia thành các thẻ dọc bên trái: **Bố cục** (bố cục mẫu, cách bày, video), **Dịp lễ** (mẫu dịp lễ, lời chúc),
+   **Thương hiệu** (logo, tên, câu giới thiệu), **Chữ, màu**, **Nền, nhạc**, **Giờ, thời tiết**, **Widget**, **Lịch phát**, **Thông báo, QR**, **App trên TV**.
+   Cửa sổ thấp thì thẻ chỉ còn biểu tượng, rê chuột để xem tên.
+   Bố cục và mẫu dịp lễ chọn bằng hình thu nhỏ, vẽ sẵn với logo, màu và nội dung của bạn.
 2. Khung bên phải là màn hình TV thu nhỏ, đổi ngay theo từng thay đổi. Bấm một ảnh trong danh sách để xem ảnh đó trên nền.
 3. Trên TV, mở app tDesKit: màn hình hiện **địa chỉ** và **mã PIN** 6 số. Nhập vào khung **Gửi sang TV** rồi bấm **Gửi sang TV** – TV nhận
    xong sẽ hiện luôn. PIN chỉ cần nhập **lần đầu cho mỗi TV**; sau đó để trống ô PIN. App nhớ TV dùng gần nhất và điền sẵn khi mở lại;
-   mũi tên cạnh ô địa chỉ mở danh sách các TV đã dùng.
+   mũi tên cạnh ô địa chỉ mở danh sách các TV đã dùng. Bộ phát mạng đổi IP của TV thì app tự tìm lại TV đã ghép
+   (app trên TV từ 0.6.1, đang mở).
 4. **Lấy từ TV** đưa hồ sơ đang dùng trên TV về máy tính để sửa. **Lưu hồ sơ** ghi ra một file `.zip` gồm cài đặt, logo, ảnh, video – mở
    lại được ở đây hoặc trên TV; muốn nhiều TV giống nhau thì gửi cùng hồ sơ đó lần lượt cho từng TV.
+
+**Sự kiện trên TV** – bấm **Sự kiện** trên thanh công cụ khi app tDesKit đang mở trên TV đã ghép. Mọi thứ bấm ở đây TV đổi ngay, không cần gửi lại hồ sơ.
+**Chiếu kín màn hình TV** cho cả màn hình; **Về màn hình tTVKit** để quay lại.
+
+- **Vòng quay may mắn:** dán danh sách tên hoặc phần thưởng, ghi giải đang quay, bấm **Quay** (hoặc **OK** trên remote). Bật *Quay số thay cho tên* để quay số.
+  Người trúng được bỏ khỏi vòng quay và lưu vào danh sách; **Chép** để dán sang Excel.
+- **Khách gửi:** bật *Nhận lời chúc*, khách vào cùng Wi-Fi với TV, quét mã QR rồi gửi chữ và ảnh, không cần cài app. Lời chúc chờ bạn bấm **Cho hiện**.
+  Bật *Khách quét mã trên TV để tự ghi tên* ở thẻ Vòng quay thì khách tự thêm tên mình. Xong việc nên tắt nhận, hoặc bấm **Đổi mã QR**.
+- **Gọi số:** **Gọi số tiếp** (F9), **Gọi lại** (F10). TV có chuông và đọc số nếu TV có giọng đọc cho ngôn ngữ đang dùng.
+- **Đếm giờ:** đếm ngược số phút đã đặt, hoặc bấm giờ từ 0; tạm dừng, thêm phút. Hết giờ thì có chuông và đếm phần quá giờ.
+- **Tỉ số:** tên hai đội, thêm, bớt điểm.
+- **Hết món:** bấm đúp vào món trong thực đơn đang có trên TV để báo hết hoặc còn.
+- Điện thoại cũng điều khiển được: mở trang tùy chỉnh bằng mã QR trong app trên TV, phần **Sự kiện**.
+
+**Cần biết thêm:**
 
 - Gửi sang TV **thay toàn bộ** cài đặt, logo và ảnh đang có trên TV đó. Muốn giữ bản cũ thì bấm **Lấy từ TV** rồi **Lưu hồ sơ** trước.
 - Bản đang soạn tự lưu trên máy; đóng app mở lại vẫn còn. Mã PIN không được lưu; máy tính giữ một khóa ghép riêng cho từng TV (mã hóa trên máy này). Muốn hủy ghép: trên TV chọn
   **Quên máy tính, điện thoại đã ghép**.
 - Đã soạn màn hình rồi thì mở app tDesKit trên TV là hiện tTVKit ngay. Bấm **OK** hoặc **Back** trên remote để ra bảng chọn (địa chỉ, mã PIN, tShare).
 - PC điều khiển được TV khi app tDesKit **đang mở** trên TV. Khi TV đang ở app khác, hoặc đang hiện màn hình chờ của Android, TV không nhận lệnh.
-- **Bố cục mẫu** (đầu cột bên trái) đổi nhanh cách bày: tối giản, lễ tân, phòng họp, văn phòng, cửa hàng, gia đình, lịch vạn niên, di chuyển.
+- **Bố cục mẫu** (thẻ Bố cục) đổi nhanh cách bày: tối giản, lễ tân, phòng họp, văn phòng, cửa hàng, gia đình, khách sạn,
+  quán cà phê, lớp học, giờ thế giới, lịch vạn niên, di chuyển.
   Logo, chữ, màu, ảnh giữ nguyên. Trên TV, đang xem tTVKit thì bấm **trái / phải** trên remote cũng chuyển được; vòng chuyển có mục
   **Bản của bạn** để quay về đúng màn hình bạn đã soạn.
-- **Widget:** lời chào khách, lịch tháng, lịch tuần, lịch vạn niên, đếm ngược, ngày lễ sắp tới, trích dẫn, giờ thế giới, QR kết nối Wi-Fi – hiện theo thứ tự bạn bật.
+- **Widget:** lời chào khách, lịch tháng, lịch tuần, lịch vạn niên, đếm ngược, ngày lễ sắp tới, trích dẫn, giờ thế giới, QR kết nối Wi-Fi, sinh nhật nhân viên, lịch phòng họp, QR chuyển khoản (VietQR), tỷ giá và giá vàng, đếm giờ, bảng tỉ số, QR gửi lời chúc, số đang gọi – hiện theo thứ tự bạn bật.
   Hết chỗ thì app báo tên widget không hiện. **Ngày riêng** ghi mỗi dòng một ngày: `24/12/2026 Khai trương`, `15/8 âm Giỗ ông`, `28/12 Sinh nhật Lan`.
+  Sinh nhật nhân viên: `Nguyễn Văn An 15/08/1990`, chép hai cột từ Excel cũng được. Phòng họp: `24/12 09:00-10:30 Phòng A | Họp giao ban`; thay ngày bằng `T2`…`CN` là lặp hằng tuần.
+  QR chuyển khoản: quét thử bằng app ngân hàng trước khi treo lên TV. Tỷ giá tự cập nhật mỗi ngày chỉ để tham khảo; giá của tiệm vàng, ngân hàng thì tự nhập.
+- **Thực đơn, bảng giá** (thẻ Bố cục, cách bày *Thực đơn, bảng giá*): mỗi dòng một món, VD `Cà phê sữa | 25.000`; dòng kết thúc bằng dấu `:` là tên nhóm. Nhiều món thì TV tự lật trang.
+- **Lịch phát:** bật **Tới dịp lễ thì tự đổi mẫu** để Tết, Giáng sinh… tự hiện rồi tự về; hoặc thêm lịch riêng, VD 06:00–10:00 hiện thực đơn, chiều hiện video. Dòng trên được ưu tiên.
+  Lịch chỉ đổi thứ đang hiện, màn hình bạn đã soạn vẫn giữ nguyên.
 - **Phông chữ, màu sắc:** 6 bộ phông có đủ dấu tiếng Việt, 10 bộ màu có sẵn, hoặc tự chọn màu chữ, màu đồng hồ, màu nhấn.
 - **Họa tiết nền** (khi Loại nền là *Màu chuyển*): sóng, đồi núi, tổ ong, chấm bi, tia sáng, đốm sáng, trời sao, khối đa giác, hoa mai – hoa đào. Màu theo màu nền và màu nhấn.
 - **Kiểu đồng hồ:** số, kim, đèn LED, thẻ lật; bật **Hiện giây** nếu cần.
@@ -197,6 +232,16 @@ Soạn màn hình chờ mang thương hiệu cho **Android TV / Google TV** ngay
   tTVKit thì bấm **mũi tên xuống** để hiện hàng app, trái / phải để chọn, **OK** để mở, **Back** để đóng.
 - **Hiện tTVKit khi mở TV:** bật mục này trong bảng chọn của app trên TV. TV khởi động hoặc ngủ rồi bật lại là tTVKit tự hiện, kể cả khi hãng không cho đổi màn hình chính.
   TV hỏi quyền *Hiện trên ứng dụng khác* thì chọn cho phép. Một số hãng còn chặn app tự khởi chạy – tìm mục đó trong Cài đặt của TV.
+- **Mẫu dịp lễ:** sinh nhật, năm mới, Tết Nguyên đán, Trung thu, Giáng sinh, Phụ nữ 8/3 và 20/10, Nhà giáo 20/11, khai trương, đám cưới, đón khách,
+  khuyến mãi. Mỗi mẫu đặt sẵn lời chúc, màu, họa tiết và hiệu ứng; sửa lại lời chúc tùy ý. Năm mới, Tết và Giáng sinh có thêm đếm ngược.
+  Gõ `{year}` để tự điền năm, `{tet}` để tự điền tên năm âm lịch. Chọn **Không dùng** là về đúng màn hình trước khi dùng mẫu.
+- **Hiệu ứng động** (thẻ Nền, nhạc): pháo hoa, cánh hoa, bong bóng, pháo giấy, trái tim, tuyết. Khung xem trước chỉ vẽ hình đứng yên, trên TV thì chuyển động.
+- **Nhạc nền:** thêm file MP3, M4A, AAC, OGG, OPUS, FLAC hoặc WAV (tối đa 200 MB mỗi file), TV phát lần lượt rồi lặp lại.
+- **Video kín màn hình:** chọn ở **Bố cục**. Lấy video từ tệp trên máy (phát lần lượt, lặp lại) hoặc dán link một video YouTube. YouTube cần mạng,
+  có thể chèn quảng cáo, và không phát được video bị chủ kênh chặn nhúng.
+- Chỉ dùng nhạc và video bạn có quyền phát, nhất là ở nơi công cộng.
+- Sự kiện, lịch phát, thực đơn và tám widget mới (sinh nhật, phòng họp, chuyển khoản, tỷ giá, đếm giờ, tỉ số, lời chúc, số đang gọi) cần app trên TV từ bản **0.7.0**.
+- Mẫu dịp lễ, hiệu ứng, nhạc nền và bố cục video cần app trên TV từ bản **0.6.0**.
 - Phông, màu chữ, họa tiết, kiểu đồng hồ, hàng app và tự hiện khi mở TV cần app trên TV từ bản **0.5.0**.
 - **Chữ chạy** (mục Thông báo) nối các thông báo thành một dòng trôi liên tục trên TV.
 - **Chiếu màn hình PC** đưa màn hình máy tính lên TV – xem mục 5.
@@ -231,6 +276,8 @@ tDesKit-cli --record-screen video.mp4 --region 0,0,1920,1080 --canvas 1080x1920 
 tDesKit-cli --tv-check hoso.zip                                             (kiểm tra hồ sơ tTVKit)
 tDesKit-cli --tv-send hoso.zip --tv 192.168.1.20 --pin 123456 [--preview]   (gửi sang TV)
 tDesKit-cli --tv-get hoso.zip --tv 192.168.1.20 --pin 123456                (lấy hồ sơ từ TV)
+tDesKit-cli --tv-scan                                                       (dò TV trong mạng)
+tDesKit-cli --tv-install 192.168.1.20                                       (cài app lên TV đã bật Gỡ lỗi)
 tDesKit-cli --selftest-crypto
 ```
 
