@@ -62,7 +62,7 @@ Internet* (xem dưới). Mọi dữ liệu (hình, chuột, phím, clipboard, t�
    quyền quản trị – bấm Có): app thêm luật cho phép tDesKit nhận kết nối (TCP 47590) và trả lời tìm máy (UDP 47591) trong mạng
    **Riêng / Tên miền**. Mạng đang đặt là **Công cộng** thì đổi sang Riêng (Cài đặt Windows › Mạng › thuộc tính mạng).
 2. Bấm **Sao chép lời mời** rồi dán vào Zalo / email gửi người cần điều khiển – tin nhắn gồm tên máy, **ID máy** (9 chữ số,
-   VD `432 374 671`), **Mật khẩu một lần** (8 ký tự, đổi được bằng nút **Đổi**), địa chỉ trong mạng nội bộ và link tải tDesKit.
+   VD `432 374 671`), **Mật khẩu một lần** (8 ký tự, tự đổi mỗi lần mở app, đổi ngay bằng nút **Đổi**), địa chỉ trong mạng nội bộ và link tải tDesKit.
    - **ID máy** tính từ khoá mã hóa riêng của máy, sinh ngẫu nhiên lần đầu chạy – **không** lấy từ địa chỉ MAC, số sê-ri hay tên máy,
      không tra ngược ra thông tin máy được. Bên cạnh là **mã xác minh** đầy đủ (`ABCD-EFGH-JKLM-NPQR`) để kiểm kỹ khi cần.
    - **Tên · alias** (nút bút chì): tên hiển thị (VD "Mac mini phòng IT") và **alias** để gõ kết nối (VD `mac-mini-it` – chữ a-z,
@@ -88,6 +88,7 @@ Internet* (xem dưới). Mọi dữ liệu (hình, chuột, phím, clipboard, t�
 - **Truy cập không người trực** (máy luôn bật, không ai ngồi bấm Chấp nhận): bấm **Đặt mật khẩu cố định…** (ít nhất 10 ký tự),
   rồi tích **Truy cập không người trực**. Ai có mật khẩu cố định là vào thẳng – chỉ bật trên máy của bạn và giữ kín mật khẩu.
   Mật khẩu cố định chỉ lưu dạng đã băm (PBKDF2) và mã hóa trên máy này, không xem lại được.
+- Đã tích **Nhận kết nối** thì lần sau chỉ cần mở tDesKit là máy sẵn sàng, không phải vào tRemote.
 - Nhập sai mật khẩu 5 lần, địa chỉ đó bị khoá 1 phút (lần sau lâu hơn).
 - **Chế độ dịch vụ Windows** (máy luôn bật, không ai ngồi – máy chủ, máy build, máy ở xa): đặt mật khẩu cố định rồi bấm
   **Chạy như dịch vụ Windows…** (Windows hỏi quyền quản trị – bấm Có). tDesKit cài một dịch vụ Windows để máy này nhận kết nối bằng
@@ -140,7 +141,8 @@ Internet* (xem dưới). Mọi dữ liệu (hình, chuột, phím, clipboard, t�
   máy được điều khiển tự từ chối lệnh xoá từ xa (kể cả từ bản cũ). Không đổi tên được ổ đĩa / thư mục gốc; chế độ dịch vụ chỉ thao tác
   trong `C:\Users\Public`. Chỉ có khi phiên được quyền điều khiển; tệp đi trong kênh đã mã hóa đầu cuối. Máy kia bản
   cũ (trước 0.1.12): tệp gửi đi vào `Tải về\tDesKit` bên đó, chỉ lấy về được tệp lẻ.
-- Windows không cho giả lập **Ctrl+Alt+Del** và cửa sổ hỏi quyền quản trị (UAC) – đây là giới hạn bảo mật của Windows.
+- Phiên thường không gửi được **Ctrl+Alt+Del** và không bấm được hộp quyền quản trị (UAC) – giới hạn bảo mật của Windows. Cần thì cài
+  **chế độ dịch vụ Windows** trên máy kia (xem trên).
 
 ## 4. tRecord – Quay màn hình (bản sơ bộ)
 
@@ -251,10 +253,11 @@ Công cụ ADB của Google (khoảng 8 MB) và app TV chỉ được tải khi 
   Lịch chỉ đổi thứ đang hiện, màn hình bạn đã soạn vẫn giữ nguyên.
 - **Tắt app không dùng trên TV** (thẻ App trên TV › *Dọn app trên TV*): app liệt kê app trên TV đang nhập ở khung Gửi sang TV; bấm vào một app để tắt hoặc bật lại. App tắt không chạy và không hiện trên TV, dữ liệu còn nguyên. App TV cần để hoạt động thì bị khóa sẵn. TV phải đang bật Gỡ lỗi như lúc cài app; hãng TV có thể chặn tắt app của họ, và quảng cáo gắn sẵn trong màn hình chính có thể vẫn còn.
 - **Logo** (thẻ Thương hiệu): tăng giảm cỡ từ 50 đến 200 % (app trên TV từ bản **0.8.1**), bo tròn góc, làm mờ theo %, thêm nền trắng phía sau khi logo khó đọc trên ảnh nền. Cần app trên TV từ bản **0.8.0**.
-- **Chữ của tên công ty và câu giới thiệu** (thẻ Thương hiệu): mỗi dòng chỉnh cỡ từ 50 đến 200 %; bật *Dùng phông, màu riêng* để chọn phông và màu khác bộ chung ở thẻ Chữ, màu. Cần app trên TV từ bản **0.8.1**.
+- **Chữ của tên công ty và câu giới thiệu** (thẻ Thương hiệu): mỗi dòng chỉnh cỡ từ 50 đến 200 %; bật *Dùng phông, màu riêng* để chọn phông và màu khác bộ chung ở thẻ Chữ, màu. Cần app trên TV từ bản **0.8.1**. Thêm *Đậm*, *Nghiêng* cho từng dòng: app trên TV từ bản **0.8.5**.
 - **Phông chữ, màu sắc:** 6 bộ phông có đủ dấu tiếng Việt, 10 bộ màu có sẵn, hoặc tự chọn màu chữ, màu đồng hồ, màu nhấn.
 - **Họa tiết nền** (khi Loại nền là *Màu chuyển*): sóng, đồi núi, tổ ong, chấm bi, tia sáng, đốm sáng, trời sao, khối đa giác, hoa mai – hoa đào. Màu theo màu nền và màu nhấn.
 - **Kiểu đồng hồ:** số, kim, đèn LED, thẻ lật; bật **Hiện giây** nếu cần.
+- **Chữ của giờ và ngày** (thẻ Giờ, thời tiết; app trên TV từ bản **0.8.5**): đồng hồ, ngày dương lịch, ngày âm lịch chỉnh riêng phông, cỡ từ 50 đến 200 %, đậm, nghiêng. Chữ to quá chỗ trống thì tự co lại cho vừa; ở *Bảng tin ba cột*, *Thực đơn* và *Video*, dải chứa giờ thấp nên giờ và ngày tự co cho vừa dải. Đồng hồ LED không dùng phông chữ, chỉ đổi được cỡ.
 - **App trên TV:** bấm **Lấy danh sách app từ TV**, đánh dấu app hay dùng (YouTube, Apple TV…), **Đưa lên trước** để đổi thứ tự, rồi **Gửi sang TV**. Trên TV, đang xem
   tTVKit thì bấm **mũi tên xuống** để hiện hàng app, trái / phải để chọn, **OK** để mở, **Back** để đóng.
 - **Hát karaoke** (app TV từ 0.8.3): trong bảng chọn của app trên TV, chọn **Hát karaoke (tKaraokeList)**. TV tự mở một phòng hát và hiện mã QR lớn. Mở camera điện thoại quét mã, tìm bài rồi bấm **Hàng chờ** là bài hát trên TV; người quét đầu tiên làm trưởng phòng, người vào sau thì trưởng phòng duyệt. Đang hát, bấm phím bất kỳ trên remote để hiện nút *Bài tiếp*, *Tạm dừng*, *Hát lại*; **Back** để về danh sách, bấm thêm lần nữa để thoát. Mở lại trong vòng một giờ thì vẫn vào phòng cũ. Cần Internet; video phát bằng trình phát của YouTube nên có thể có quảng cáo của YouTube.
