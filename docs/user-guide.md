@@ -67,7 +67,7 @@ over the Internet* (see below). Everything (screen, mouse, keys, clipboard, file
    (Windows asks for administrator rights – click Yes): the app adds a rule allowing tDesKit to accept connections (TCP 47590) and answer
    discovery (UDP 47591) on **Private / Domain** networks. If the network is set to **Public**, switch it to Private in Windows Settings.
 2. Click **Copy invitation** and paste it into a chat / email to the person who will connect – the message contains the computer name,
-   **Computer ID** (9 digits, e.g. `432 374 671`), the **One-time password** (8 characters, **Change** makes a new one), the local address
+   **Computer ID** (9 digits, e.g. `432 374 671`), the **One-time password** (8 characters, renewed each time the app starts, **Change** makes a new one now), the local address
    and the tDesKit download link.
    - The **Computer ID** is derived from this computer's own encryption key, generated randomly on first run – it is **not** based on the
      MAC address, serial number or computer name and cannot be traced back to the machine. Next to it is the full **verification code**
@@ -96,6 +96,7 @@ over the Internet* (see below). Everything (screen, mouse, keys, clipboard, file
 - **Unattended access** (always-on machine, nobody to click Accept): click **Set fixed password…** (at least 10 characters), then tick
   **Unattended access**. Anyone with the fixed password gets straight in – enable it only on your own machine and keep the password secret.
   The fixed password is stored only as a PBKDF2 hash, encrypted on this machine, and cannot be shown again.
+- Once **Accept connections** is ticked, just opening tDesKit makes the computer reachable; there is no need to open tRemote.
 - After 5 wrong passwords that address is locked for 1 minute (longer on repeat).
 - **Windows service mode** (always-on computers nobody sits at – servers, build machines, remote PCs): set a fixed password, then click
   **Run as a Windows service…** (Windows asks for administrator rights – click Yes). tDesKit installs a Windows service so this computer
@@ -153,7 +154,8 @@ over the Internet* (see below). Everything (screen, mouse, keys, clipboard, file
   other computer cannot be deleted** – the controlled computer refuses remote delete requests (even from older versions). Drives / root
   folders cannot be renamed; service mode only works inside `C:\Users\Public`. Only while the session has control; files travel in the end-to-end encrypted channel. Older versions on the
   other computer (before 0.1.12): sent files go to `Downloads\tDesKit` there, and only single files can be downloaded.
-- Windows does not allow simulating **Ctrl+Alt+Del** or the admin prompt (UAC) – a Windows security limit.
+- A normal session cannot send **Ctrl+Alt+Del** or click the admin prompt (UAC) – a Windows security limit. If you need it, install
+  **Windows service mode** on the other computer (see above).
 
 ## 4. tRecord – Screen recorder (preview)
 
@@ -267,10 +269,11 @@ Google's ADB tool (about 8 MB) and the TV app are downloaded only when you use t
   Rules higher in the list win. A schedule only changes what is showing; the screen you designed stays as it is.
 - **Turn off unused TV apps** (Apps on the TV tab › *Tidy up TV apps*): lists the apps on the TV entered under Send to TV; click one to turn it off or back on. An app that is off does not run or show up on the TV, and its data is kept. Apps the TV needs are locked. Debugging must be on, as when installing the app; some brands block turning off their own apps, and ads built into the home screen may remain.
 - **Logo** (Brand tab): resize it from 50 to 200 % (TV app **0.8.1** or later), round the corners, fade it by a percentage, or put a white plate behind it when it is hard to read on a photo. Needs TV app **0.8.0** or later.
-- **Company name and tagline text** (Brand tab): size each line from 50 to 200 %; turn on *Use its own font and color* to override the shared font and color from the text tab. Needs TV app **0.8.1** or later.
+- **Company name and tagline text** (Brand tab): size each line from 50 to 200 %; turn on *Use its own font and color* to override the shared font and color from the text tab. Needs TV app **0.8.1** or later. Bold and italic for each line need TV app **0.8.5** or later.
 - **Fonts and colors:** 6 font sets with full Vietnamese support, 10 color themes, or pick your own text, clock and accent colors.
 - **Background patterns** (when the background type is *Gradient*): waves, hills, honeycomb, dots, rays, bokeh, starry sky, polygons, blossoms. They follow the background and accent colors.
 - **Clock style:** digital, analog, LED, flip cards; turn on **Show seconds** if needed.
+- **Clock and date text** (clock and weather tab; TV app **0.8.5** or later): the clock, the date and the lunar date each have their own font, size from 50 to 200 %, bold and italic. Text that is too big shrinks to fit; in the three-column board, menu and video layouts the bar holding the clock is low, so the clock and date shrink to fit it. The LED clock has no font, only its size changes.
 - **Apps on the TV:** click **Get the app list from the TV**, tick the apps you use most (YouTube, Apple TV…), use **Move earlier** to reorder, then **Send to TV**. While the TV
   shows tTVKit, press **down** for the app row, left / right to choose, **OK** to open, **Back** to close.
 - **Karaoke** (TV app 0.8.3 or later): in the app's menu on the TV, choose **Sing karaoke (tKaraokeList)**. The TV opens a karaoke room and shows a large QR code. Scan it with a phone camera, find a song and tap **Hàng chờ** (queue) to play it on the TV. The first person to scan runs the room and approves everyone who joins later. While a song plays, press any key on the remote to show *next*, *pause* and *replay*; **Back** returns to the list, and Back again leaves. Come back within an hour to rejoin the same room. The karaoke page is in Vietnamese and needs Internet. Songs play in the YouTube player, so YouTube may show its own ads.
