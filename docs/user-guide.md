@@ -1,8 +1,9 @@
 # tDesKit user guide
 
-tDesKit is a desktop toolkit from tinsoftware: **control another computer on your local network** and **record the screen**
-with pixel-exact regions. One window, 2 modes that work today: **tRemote** remote desktop, **tRecord** screen recorder. Other parts
-(screenshot, audio recorder, file transfer, remote terminal…) only appear once they are finished.
+tDesKit is a desktop toolkit from tinsoftware: **control other computers by ID** (on the local network or over the Internet), **file
+transfer**, **presenting**, **TV screens** and pixel-exact **screen recording**. One window, 4 modes that work today: **tRemote** remote
+desktop, **tRecord** screen recorder, **tShare** presenting, **tTVKit** TV screens. Other parts (screenshot, audio recorder, remote
+terminal…) only appear once they are finished.
 
 > Preview 0.1. Bugs or feature requests: tinsoftware89@gmail.com
 
@@ -94,6 +95,9 @@ over the Internet* (see below). Everything (screen, mouse, keys, clipboard, file
   - Click **Windows service…** › **Remove service** to uninstall (restores the Ctrl+Alt+Del policy and firewall rules).
   - Files sent to a computer running the service are saved in `C:\Users\Public\Downloads\tDesKit`; browsing / downloading is limited to
     `C:\Users\Public`.
+  - On install, tDesKit copies `tDesKit-cli.exe` and ffmpeg into the service folder (`%ProgramData%\tDesKit\service\bin`, writable only by
+    SYSTEM and Administrators) and runs them from there. **After updating tDesKit, click Windows service… › Update** so the service uses
+    the new version. Browsing is never allowed through junctions / folder links that point outside `C:\Users\Public`.
 - **The controlling side sees no picture** (message *Windows does not allow capture*…): this computer is **locked**, showing a **UAC** /
   Ctrl+Alt+Del dialog, the screen is off / asleep, or the computer is used through **Windows Remote Desktop** with that window
   minimized / closed. Windows does not let normal programs capture these screens (a security limit). Unlock / answer the dialog on
@@ -256,7 +260,7 @@ Google's ADB tool (about 8 MB) and the TV app are downloaded only when you use t
   shows tTVKit, press **down** for the app row, left / right to choose, **OK** to open, **Back** to close.
 - **Karaoke** (TV app 0.8.3 or later): in the app's menu on the TV, choose **Sing karaoke (tKaraokeList)**. The TV opens a karaoke room and shows a large QR code. Scan it with a phone camera, find a song and tap **Hàng chờ** (queue) to play it on the TV. The first person to scan runs the room and approves everyone who joins later. While a song plays, press any key on the remote to show *next*, *pause* and *replay*; **Back** returns to the list, and Back again leaves. Come back within an hour to rejoin the same room. The karaoke page is in Vietnamese and needs Internet. Songs play in the YouTube player, so YouTube may show its own ads.
 - **Run events with the remote** (TV app 0.8.3 or later): in the app's menu on the TV, choose **Events**, then the one to open. A key hint shows at the bottom; pressing a key that does nothing brings it back. **Back** closes the event.
-  Queue: **OK** or **right** calls the next number, **down** calls it again, **left** goes back one. Timer: **OK** starts or pauses, **up / down** adds or removes 1 minute, **left / right** while paused picks 5, 10, 15 or 30 minutes. Scoreboard: **left / right** chooses the team, **up / down** adds or takes 1 point, hold **OK** to reset to 0 – 0. Guest wishes: **OK** reviews waiting wishes, **left / right** shows others. Names, team names and counter numbers are still typed on the PC or phone.
+  Queue: **OK** or **right** calls the next number, **down** calls it again, **left** goes back one. Timer: **OK** starts or pauses, **up / down** adds or removes 1 minute, **left / right** while paused picks 5, 10, 15 or 30 minutes. Scoreboard: **left / right** chooses the team, **up / down** adds or takes 1 point. Guest wishes: **OK** reviews waiting wishes, **left / right** shows others. From TV app 0.8.4, **hold OK** to start over (the TV asks first): the wheel clears its winners and keeps the names, the queue goes back to the start, the timer returns to its starting time, the score returns to 0 – 0. Names, team names and counter numbers are still typed on the PC or phone.
 - **Show tTVKit when the TV turns on:** turn this on in the app's menu on the TV. tTVKit then appears after the TV starts or wakes up, even if the maker does not allow changing the home screen.
   If the TV asks for *Display over other apps*, allow it. Some makers also block apps from starting by themselves – look for that option in the TV settings.
 - **Occasion templates:** birthday, New Year, Lunar New Year (Tet), Mid-Autumn, Christmas, Women's Day, Teachers' Day, grand opening, wedding, guests, sale.
@@ -328,5 +332,5 @@ access; the password comes from `--password` or the `TDK_PASSWORD` environment v
   `RemoteDesktop_SuppressWhenMinimized`, no admin rights needed), then close and reopen Remote Desktop; or install **Windows service mode**
   on the controlled computer (the service runs on the main screen, independent of Remote Desktop). If the Remote Desktop window was
   **closed**, only service mode can connect.
-- **Privacy:** screen, input, clipboard and recordings never go through a server and are not sent to tinsoftware. Only control /
-  record computers you own or whose user agrees.
+- **Privacy:** screen, input, clipboard, files and recordings are always end-to-end encrypted and never sent to tinsoftware; over the
+  Internet via the relay server, the server only sees encrypted data. Only control / record computers you own or whose user agrees.
