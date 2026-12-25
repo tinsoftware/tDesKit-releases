@@ -1,8 +1,9 @@
 # Hướng dẫn sử dụng tDesKit
 
-tDesKit là bộ công cụ máy tính của tinsoftware: **điều khiển máy tính khác trong mạng nội bộ** và **quay màn hình** chính xác
-từng pixel. Một cửa sổ, 2 chế độ đã chạy được: **tRemote** điều khiển từ xa, **tRecord** quay màn hình. Các phần khác (chụp màn hình,
-ghi âm, truyền file, dòng lệnh từ xa…) chỉ hiện khi đã làm xong.
+tDesKit là bộ công cụ máy tính của tinsoftware: **điều khiển máy tính khác bằng ID** (trong mạng nội bộ hoặc qua Internet), **truyền tệp**,
+**trình chiếu**, **soạn màn hình TV** và **quay màn hình** chính xác từng pixel. Một cửa sổ, 4 chế độ đã chạy được: **tRemote** điều khiển
+từ xa, **tRecord** quay màn hình, **tShare** trình chiếu, **tTVKit** màn hình TV. Các phần khác (chụp màn hình, ghi âm, dòng lệnh từ xa…)
+chỉ hiện khi đã làm xong.
 
 > Bản thử nghiệm 0.1. Gặp lỗi hoặc cần thêm tính năng: tinsoftware89@gmail.com
 
@@ -83,7 +84,10 @@ Internet* (xem dưới). Mọi dữ liệu (hình, chuột, phím, clipboard, t�
   - Khi có người kết nối, màn hình máy này vẫn luôn hiện **dải báo có nút Ngắt** (kể cả trên màn hình khoá).
   - Khi dịch vụ đang chạy, mật khẩu một lần tạm không dùng (dịch vụ giữ cổng nhận kết nối). Đổi mật khẩu cố định thì app hỏi cập nhật dịch vụ.
   - Bấm lại nút **Dịch vụ Windows…** › **Gỡ dịch vụ** để gỡ (trả lại chính sách Ctrl+Alt+Del, luật tường lửa như cũ).
-  - Tệp gửi tới máy chạy dịch vụ lưu ở `C:\Users\Public\Downloads\tDesKit`; duyệt / lấy tệp chỉ trong `C:\Users\Public`.
+  - Tệp gửi tới máy chạy dịch vụ lưu ở `C:\Users\Public\Downloads\tDesKit`; duyệt / lấy tệp chỉ trong `C:\Users\Public` (không đi qua
+    junction / lối tắt thư mục trỏ ra ngoài).
+  - Khi cài, tDesKit chép `tDesKit-cli.exe` và ffmpeg vào thư mục của dịch vụ (`%ProgramData%\tDesKit\service\bin`, chỉ SYSTEM và
+    Administrators ghi được) rồi chạy từ đó. **Cập nhật tDesKit xong thì bấm Dịch vụ Windows… › Cập nhật** để dịch vụ dùng bản mới.
 - **Máy điều khiển không thấy hình** (báo *Windows không cho chụp*…): máy này đang **khoá màn hình**, đang hiện hộp thoại **UAC** /
   Ctrl+Alt+Del, màn hình tắt / ngủ, hoặc máy đang được mở qua **Remote Desktop của Windows** mà cửa sổ đó bị thu nhỏ / đã đóng.
   Windows không cho chương trình thường chụp những màn hình này (giới hạn bảo mật). Mở khoá / trả lời hộp thoại trên máy này –
@@ -241,7 +245,7 @@ Công cụ ADB của Google (khoảng 8 MB) và app TV chỉ được tải khi 
   tTVKit thì bấm **mũi tên xuống** để hiện hàng app, trái / phải để chọn, **OK** để mở, **Back** để đóng.
 - **Hát karaoke** (app TV từ 0.8.3): trong bảng chọn của app trên TV, chọn **Hát karaoke (tKaraokeList)**. TV tự mở một phòng hát và hiện mã QR lớn. Mở camera điện thoại quét mã, tìm bài rồi bấm **Hàng chờ** là bài hát trên TV; người quét đầu tiên làm trưởng phòng, người vào sau thì trưởng phòng duyệt. Đang hát, bấm phím bất kỳ trên remote để hiện nút *Bài tiếp*, *Tạm dừng*, *Hát lại*; **Back** để về danh sách, bấm thêm lần nữa để thoát. Mở lại trong vòng một giờ thì vẫn vào phòng cũ. Cần Internet; video phát bằng trình phát của YouTube nên có thể có quảng cáo của YouTube.
 - **Điều khiển sự kiện bằng remote** (app TV từ 0.8.3): trong bảng chọn của app trên TV, chọn **Sự kiện** rồi chọn loại cần mở. Dòng nhắc phím hiện ở mép dưới; bấm phím không có tác dụng thì dòng này hiện lại. **Back** để đóng.
-  Gọi số: **OK** hoặc **phải** gọi số kế, **xuống** gọi lại, **trái** lùi một số. Đếm giờ: **OK** chạy hoặc tạm dừng, **lên / xuống** thêm hoặc bớt 1 phút, **trái / phải** lúc đang dừng để chọn 5, 10, 15, 30 phút. Tỉ số: **trái / phải** chọn đội, **lên / xuống** cộng hoặc trừ 1 điểm, giữ **OK** để về 0 – 0. Khách gửi: **OK** duyệt lời đang chờ, **trái / phải** xem lời khác. Danh sách tên, tên đội, số quầy vẫn nhập trên PC hoặc điện thoại.
+  Gọi số: **OK** hoặc **phải** gọi số kế, **xuống** gọi lại, **trái** lùi một số. Đếm giờ: **OK** chạy hoặc tạm dừng, **lên / xuống** thêm hoặc bớt 1 phút, **trái / phải** lúc đang dừng để chọn 5, 10, 15, 30 phút. Tỉ số: **trái / phải** chọn đội, **lên / xuống** cộng hoặc trừ 1 điểm. Khách gửi: **OK** duyệt lời đang chờ, **trái / phải** xem lời khác. Từ app TV 0.8.4, **giữ OK** để đặt lại từ đầu (TV hỏi lại trước khi làm): vòng quay xóa danh sách người trúng và giữ danh sách tên, gọi số về đầu, đếm giờ về số giờ đã đặt, tỉ số về 0 – 0. Danh sách tên, tên đội, số quầy vẫn nhập trên PC hoặc điện thoại.
 - **Hiện tTVKit khi mở TV:** bật mục này trong bảng chọn của app trên TV. TV khởi động hoặc ngủ rồi bật lại là tTVKit tự hiện, kể cả khi hãng không cho đổi màn hình chính.
   TV hỏi quyền *Hiện trên ứng dụng khác* thì chọn cho phép. Một số hãng còn chặn app tự khởi chạy – tìm mục đó trong Cài đặt của TV.
 - **Mẫu dịp lễ:** sinh nhật, năm mới, Tết Nguyên đán, Trung thu, Giáng sinh, Phụ nữ 8/3 và 20/10, Nhà giáo 20/11, khai trương, đám cưới, đón khách,
@@ -313,5 +317,5 @@ mật khẩu lấy từ `--password` hoặc biến môi trường `TDK_PASSWORD`
   của Windows, không cần quyền quản trị) rồi đóng và mở lại cửa sổ Remote Desktop; hoặc cài **Chế độ dịch vụ Windows** trên máy được
   điều khiển (dịch vụ chạy ở màn hình chính, không phụ thuộc cửa sổ Remote Desktop). Cửa sổ Remote Desktop **đã đóng** thì chỉ chế độ
   dịch vụ vào được.
-- **Quyền riêng tư:** hình, thao tác, clipboard, bản quay không đi qua máy chủ nào và không gửi về tinsoftware. Chỉ điều khiển /
-  ghi hình máy bạn sở hữu hoặc được người dùng máy đó đồng ý.
+- **Quyền riêng tư:** hình, thao tác, clipboard, tệp, bản quay luôn mã hóa đầu cuối và không gửi về tinsoftware; khi kết nối qua Internet
+  đi qua máy chủ chuyển tiếp thì máy chủ chỉ thấy dữ liệu đã mã hóa. Chỉ điều khiển / ghi hình máy bạn sở hữu hoặc được người dùng máy đó đồng ý.
