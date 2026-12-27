@@ -254,6 +254,17 @@ Công cụ ADB của Google (khoảng 8 MB) và app TV chỉ được tải khi 
 - **Hết món:** bấm đúp vào món trong thực đơn đang có trên TV để báo hết hoặc còn.
 - Điện thoại cũng điều khiển được: mở trang tùy chỉnh bằng mã QR trong app trên TV, phần **Sự kiện**.
 
+**Gia đình: nhắn lên TV và giờ xem TV** – bấm **Gia đình** trên thanh công cụ (app TV từ **0.9.0**). Tắt sẵn: TV công ty không bật thì không có gì chạy nền. Điện thoại hoặc PC phải cùng mạng với TV.
+
+- **Bật lần đầu:** thẻ **Quyền và mã** › **Cấp quyền cho TV** (TV cần bật Gỡ lỗi như lúc cài app). Không có PC thì trên TV mở app tDesKit › **Gia đình** rồi cấp từng quyền; một số TV không có trang cấp quyền, khi đó phải dùng PC.
+- **Nhắn lên TV:** tích **TV nhận tin nhắn khi đang mở app khác**, chọn câu có sẵn hoặc tự nhập, kèm ảnh nếu muốn, rồi **Gửi lên TV**. Tin chiếu kín màn hình, đè lên phim đang xem; con bấm OK thì bên này báo *đã đọc*. Chọn được hiện bao lâu, và sau đó xem tiếp, dừng phim hay tắt màn hình. Có nhiều TV đã ghép thì tích thêm TV để gửi cùng lúc. TV đang tắt thì tin chờ tới lúc mở lại.
+- **Giờ xem TV:** số phút mỗi ngày trong tuần và cuối tuần, giờ ngủ, nhắc nghỉ mắt. TV báo trước 10 phút và 2 phút, hết giờ thì hiện màn khóa. Màn hình chính, tTVKit và app bạn chọn không bị tính giờ.
+- **Mã của bố mẹ** gồm 4 số, khác mã PIN hiện trên TV. **Chưa đặt mã thì TV chỉ nhắc, không khóa.** Ở màn khóa, chọn **Bố mẹ** rồi nhập mã để cho xem thêm, hoặc bật *Bố mẹ xem* 2 giờ không tính.
+- **Xin thêm giờ, việc nhà:** con bấm trên màn khóa, bố mẹ bấm **Đồng ý** ở PC hoặc điện thoại thì mới được thêm. Số lần xin mỗi ngày do bạn đặt.
+- **Thử màn khóa** tự mở sau 2 phút. **Quên mã:** bấm **Quên mã** (qua Gỡ lỗi) rồi đặt mã mới.
+- **Muốn gỡ app trên TV:** bấm **Tắt Gia đình trên TV** trước, vì khi đã cấp quyền tắt màn hình thì TV không cho gỡ tDesKit.
+- **Chưa chặn được:** khôi phục cài đặt gốc TV, hoặc chuyển sang đầu thu, máy chơi game cắm cổng HDMI (tùy TV). Một số hãng tự dừng app chạy nền: tìm mục tự khởi chạy trong Cài đặt TV và bật cho tDesKit.
+
 **Cần biết thêm:**
 
 - Gửi sang TV **thay toàn bộ** cài đặt, logo và ảnh đang có trên TV đó. Muốn giữ bản cũ thì bấm **Lấy từ TV** rồi **Lưu hồ sơ** trước.
@@ -342,10 +353,24 @@ tDesKit-cli --tv-get hoso.zip --tv 192.168.1.20 --pin 123456                (l�
 tDesKit-cli --tv-scan                                                       (dò TV trong mạng)
 tDesKit-cli --tv-install 192.168.1.20                                       (cài app lên TV đã bật Gỡ lỗi)
 tDesKit-cli --selftest-crypto
+tDesKit-cli --browser-status  ·  --browser-install [chrome,edge,firefox…]  ·  --browser-uninstall   (extension trình duyệt tKit tinsoftware)
 ```
 
 `--host` dành cho máy không có ai ngồi (máy build, máy chủ): ai có mật khẩu là vào – chỉ chạy khi bạn chủ động cho phép;
 mật khẩu lấy từ `--password` hoặc biến môi trường `TDK_PASSWORD` (không có thì app tạo mật khẩu một lần và in ra).
+
+### Extension trình duyệt tKit tinsoftware
+
+Extension **tKit tinsoftware** (Chrome, Edge, Brave, Cốc Cốc, Firefox) dùng chung cho các app tKit. Bật một lần: **Cài đặt › Ứng dụng liên
+kết › Trình duyệt – extension tKit tinsoftware › KẾT NỐI TRÌNH DUYỆT** (hoặc `tDesKit-cli --browser-install`), cài extension rồi bấm
+*Làm mới* trong extension. **Gỡ kết nối** để thôi.
+
+- Bôi đen một địa chỉ IP, tên máy hoặc ID tDesKit trên trang web › chuột phải › **Kết nối bằng tDesKit**: tDesKit mở tRemote và **chỉ điền
+  sẵn địa chỉ** – bạn kiểm tra rồi tự bấm **Kết nối**; máy kia vẫn hỏi mật khẩu và người bên đó bấm Chấp nhận như bình thường.
+- Trong khung tDesKit của extension: nút mở thẳng **tRemote**, **tRecord**, **tShare**; **Tìm máy tDesKit trong mạng** (tên · IP · ID của các
+  máy đang bật nhận kết nối, bấm để điền sẵn địa chỉ); dòng trạng thái cho biết máy này có đang nhận kết nối không.
+- Extension **không** tự kết nối, không bật nhận điều khiển, không quay / trình chiếu thay bạn và không bao giờ nhận mật khẩu, mã tham gia
+  hay khoá. tDesKit đang mở thì lệnh từ extension chuyển sang cửa sổ đang mở.
 
 ## 8. Hỏi đáp
 
